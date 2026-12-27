@@ -14,6 +14,8 @@ function start({ storageBroken = false } = {}) {
   function element() {
     const listeners = {};
     return {
+      scrolls: [],
+      scrollIntoView(options) { this.scrolls.push(options.block); },
       hidden: false, textContent: "", innerHTML: "", value: "", checked: false,
       style: {},
       addEventListener: (type, fn) => { listeners[type] = fn; },
@@ -77,6 +79,7 @@ test("nieudany zapis jest widoczny przy wynikach", () => {
   $("config-form").emit("submit");
   assert.equal($("results").hidden, false);
   assert.equal($("save-warning").hidden, false);
+  assert.deepEqual($("save-warning").scrolls, ["center"]);
 });
 
 test("udany zapis nie pokazuje ostrzeżenia", () => {
@@ -84,4 +87,5 @@ test("udany zapis nie pokazuje ostrzeżenia", () => {
   $("config-form").emit("submit");
   assert.equal($("results").hidden, false);
   assert.equal($("save-warning").hidden, true);
+  assert.deepEqual($("save-warning").scrolls, []);
 });

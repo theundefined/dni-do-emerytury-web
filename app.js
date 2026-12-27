@@ -34,6 +34,7 @@
       ok = false;
     }
     $("save-warning").hidden = ok;
+    return ok;
   }
 
   function clearConfig() {
@@ -140,9 +141,11 @@
       list.appendChild(li);
     });
     if (errors.length) return;
-    saveConfig(cfg);
+    var saved = saveConfig(cfg);
     state.config = cfg;
     showResults();
+    // Na telefonie strona zostaje przewinięta w miejscu przycisku „Zapisz”.
+    if (!saved) $("save-warning").scrollIntoView({ block: "center" });
   });
 
   $("edit-btn").addEventListener("click", function () { showSetup(true); });

@@ -25,13 +25,15 @@
     }
   }
 
+  /** Zapisuje dane; nieudany zapis pokazuje ostrzeżenie przy wynikach. */
   function saveConfig(cfg) {
+    var ok = true;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
-      return true;
     } catch (e) {
-      return false;
+      ok = false;
     }
+    $("save-warning").hidden = ok;
   }
 
   function clearConfig() {
@@ -138,11 +140,7 @@
       list.appendChild(li);
     });
     if (errors.length) return;
-    if (!saveConfig(cfg)) {
-      var li = document.createElement("li");
-      li.textContent = "Nie udało się zapisać danych w przeglądarce (tryb prywatny?). Wyniki pokażę tylko do odświeżenia strony.";
-      list.appendChild(li);
-    }
+    saveConfig(cfg);
     state.config = cfg;
     showResults();
   });

@@ -7,7 +7,7 @@
  * API), dlatego usuwamy wyłącznie własne, nieaktualne cache z prefiksem.
  */
 var PREFIX = "dni-do-emerytury-";
-var CACHE = PREFIX + "v2";
+var CACHE = PREFIX + "v3";
 var ASSETS = [
   "./",
   "index.html",
